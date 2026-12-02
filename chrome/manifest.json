@@ -1,13 +1,22 @@
 {
   "manifest_version": 3,
   "name": "Maths Genie Old Site Redirect",
-  "version": "1.0",
-  "description": "Redirects mathsgenie.co.uk links to old.mathsgenie.co.uk",
-  "permissions": ["declarativeNetRequest"],
+  "version": "1.2",
+  "description": "Redirects Maths Genie to the old site, and back to the new page if there's no old version. Unofficial.",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": ["declarativeNetRequest", "webRequest"],
   "host_permissions": [
     "*://mathsgenie.co.uk/*",
-    "*://www.mathsgenie.co.uk/*"
+    "*://www.mathsgenie.co.uk/*",
+    "*://old.mathsgenie.co.uk/*"
   ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "declarative_net_request": {
     "rule_resources": [
       {
